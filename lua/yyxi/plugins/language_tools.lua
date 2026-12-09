@@ -809,7 +809,9 @@ function M.lsp()
           -- Supported values 'auto', 'double', 'single'
           quoteStyle = 'auto',
           importModuleSpecifier = 'relative',
-          importModuleSpecifierEnding = 'minimal',
+          -- 'js' requests an explicit extension; TypeScript prefers .ts when the
+          -- project allows TypeScript extensions, and .js otherwise.
+          importModuleSpecifierEnding = 'js',
           organizeImports = {
             caseSensitivity = 'caseSensitive',
             typeOrder = 'last',
