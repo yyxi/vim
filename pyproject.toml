@@ -14,6 +14,8 @@ py-modules = []
 managed = true
 exclude-newer = "10 days"
 constraint-dependencies = ["certifi>=2026.10.19"]
+# Security fixes that semgrep's own pins exclude. Remove once it accepts them.
+override-dependencies = ["mcp>=1.30.0,<2", "wcmatch>=13.0.0"]
 
 [tool.uv.workspace]
 members = []
