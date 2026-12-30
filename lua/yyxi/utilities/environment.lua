@@ -236,7 +236,7 @@ end
 
 ---@param path string
 ---@param root? string
----@param env? table<string,string>
+---@param env? table<string,string?>
 ---@return string?
 function M.expand_luarc_library_path(path, root, env)
   if path:find('${3rd}', 1, true) then return path end

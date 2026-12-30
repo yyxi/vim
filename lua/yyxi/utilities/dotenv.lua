@@ -6,7 +6,7 @@ local M = {
   values = {},
 }
 
----@alias yyxi.utilities.dotenv.Environment table<string, string>
+---@alias yyxi.utilities.dotenv.Environment table<string, string?>
 
 ---@param path string
 ---@return string

@@ -18,6 +18,7 @@ function M.filetype_add_spec()
       mbt = 'moonbit',
       mbti = 'moonbit',
       moonbit = 'moonbit',
+      qnt = 'quint',
       tfvars = 'terraform',
       tfstate = 'json',
     },

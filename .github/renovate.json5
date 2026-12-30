@@ -68,6 +68,8 @@
       matchManagers: ['pep621'],
       matchDepTypes: ['requires-python'],
       rangeStrategy: 'widen',
+      // Keep in step with PYTHON_SUPPORTED_MINORS in manage.
+      allowedVersions: '<3.15',
     },
     {
       matchManagers: ['pep621'],
