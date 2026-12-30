@@ -52,9 +52,8 @@ end
 
 function M.prepend_runtimepath()
   local site = M.site_dir()
-  if not vim.tbl_contains(vim.opt.runtimepath:get(), site) then
-    vim.opt.runtimepath:prepend(site)
-  end
+  local runtimepath = vim.opt.runtimepath:get() --[[@as string[] ]]
+  if not vim.tbl_contains(runtimepath, site) then vim.opt.runtimepath:prepend(site) end
 end
 
 function M.register_filetypes()

@@ -668,13 +668,15 @@ function M.lsp()
 
           local quotePreference = unanimous_var_for_root(root_path, 'quote_type') or 'auto'
           if quotePreference ~= 'auto' then
-            config.settings.yaml.format.singleQuote = quotePreference == 'single'
+            local settings = config.settings --[[@as table<string, any>]]
+            settings.yaml.format.singleQuote = quotePreference == 'single'
           end
         end,
         on_init = function(client)
           -- Tell yamlls to forward every http(s) schema request to us as a
           -- vscode/content request. Without this, yamlls calls request_light
           -- directly and produces ENOTFOUND diagnostics when offline.
+          ---@diagnostic disable-next-line: param-type-mismatch server-specific method
           client:notify('yaml/registerContentRequest')
         end,
       })
@@ -933,8 +935,9 @@ function M.lsp()
             local quotePreference = unanimous_var_for_root(root_path, 'quote_type') or 'auto'
 
             -- :lua local client = vim.lsp.get_clients({name = 'vtsls'})[1]; if client then print(client.config.settings.javascript.preferences.quoteStyle) else print("vtsls not found") end
-            config.settings.javascript.preferences.quoteStyle = quotePreference
-            config.settings.typescript.preferences.quoteStyle = quotePreference
+            local settings = config.settings --[[@as table<string, any>]]
+            settings.javascript.preferences.quoteStyle = quotePreference
+            settings.typescript.preferences.quoteStyle = quotePreference
           end
         end,
       })
