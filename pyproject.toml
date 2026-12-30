@@ -5,7 +5,11 @@ requires-python = ">=3.12,<3.15"
 dependencies = ["pip>=26.2.2", "pynvim>=0.5.2", "ruff>=0.15.12", "ty>=0.0.34"]
 
 [dependency-groups]
-dev = ["semgrep>=1.90.0"]
+dev = [
+  "semgrep>=1.90.0; sys_platform != 'darwin' or platform_machine != 'x86_64'",
+  # Semgrep 1.183.0 dropped Intel macOS binaries, which release builds scan with.
+  "semgrep>=1.90.0,<1.183.0; sys_platform == 'darwin' and platform_machine == 'x86_64'",
+]
 
 [tool.setuptools]
 py-modules = []
@@ -15,7 +19,16 @@ managed = true
 exclude-newer = "10 days"
 constraint-dependencies = ["certifi>=2026.10.19"]
 # Security fixes that semgrep's own pins exclude. Remove once it accepts them.
-override-dependencies = ["mcp>=1.30.0,<2", "wcmatch>=13.0.0"]
+override-dependencies = [
+  "mcp>=1.30.0,<2",
+  "wcmatch>=13.0.0",
+  # Only the Intel macOS semgrep needs these.
+  "opentelemetry-api>=1.45.2,<2",
+  "opentelemetry-exporter-otlp-proto-http>=1.45.2,<2",
+  "opentelemetry-instrumentation-requests>=0.66b2,<1",
+  "opentelemetry-instrumentation-threading>=0.66b2,<1",
+  "opentelemetry-sdk>=1.45.2,<2",
+]
 
 [tool.uv.workspace]
 members = []
