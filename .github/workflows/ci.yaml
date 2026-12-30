@@ -128,6 +128,8 @@ jobs:
             gzip -d > "$HOME/.local/bin/tree-sitter"
           chmod +x "$HOME/.local/bin/tree-sitter"
           uv sync --locked --python 3.12 --link-mode=clone
+          # manage runs under python3, and a runner's default may be unsupported.
+          ln -s "$(uv python find --system --resolve-links 3.12)" "$HOME/.local/bin/python3"
       - name: development check tools
         if: ${{ !inputs.archive }}
         run: |
