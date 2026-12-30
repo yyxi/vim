@@ -157,11 +157,11 @@ NATIVE_LIBRARY_EXTENSIONS = {"darwin": ".dylib", "win32": ".dll"}
 MACHINE_ALIASES = {"aarch64": "arm64", "amd64": "x86_64"}
 ARCHIVE_MAX_BYTES = 2 * 1024**3
 # Asset names are a public contract. amd64 maps to the x86_64 host identity;
-# ARM64 names remain unchanged. Hosted Intel macOS 15 builds explicitly for 14.
+# ARM64 names remain unchanged. Hosted macOS 15 builds explicitly for 14.
 ARCHIVE_PROFILES = {
     ("linux", "arm64"): ("linux-arm64-glibc239", "ubuntu-24.04-arm"),
     ("linux", "x86_64"): ("linux-amd64-glibc239", "ubuntu-24.04"),
-    ("darwin", "arm64"): ("darwin-arm64-macos14", "macos-14"),
+    ("darwin", "arm64"): ("darwin-arm64-macos14", "macos-15"),
     ("darwin", "x86_64"): ("darwin-amd64-macos14", "macos-15-intel"),
 }
 ARCHIVE_OS_REQUIREMENTS = {
