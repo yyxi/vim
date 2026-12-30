@@ -51,6 +51,7 @@ end
 ---@param patterns string[]
 function M.setup(patterns)
   patterns = M.backupskip_patterns(patterns)
+  ---@diagnostic disable-next-line: param-type-mismatch list options accept lists
   vim.opt.backupskip:append(patterns)
 
   local group = vim.api.nvim_create_augroup('SensitiveFiles', { clear = true })
