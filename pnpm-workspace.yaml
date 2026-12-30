@@ -10,6 +10,12 @@ minimumReleaseAge: 10080
 minimumReleaseAgeExclude:
   # Reviewed URI-normalization security fixes; keep the delay for other releases.
   - fast-uri@3.1.9
+overrides:
+  # Security fixes that upstream ranges exclude. Remove each entry once its
+  # parent accepts a fixed release.
+  '@ansible/ansible-language-server>glob': ^14.0.6
+  '@vtsls/language-service>semver': ^7.8.6
+  'vscode-markdown-languageservice>node-html-parser': ^9.0.22
 strictDepBuilds: true
 trustPolicy: no-downgrade
 trustPolicyExclude:
